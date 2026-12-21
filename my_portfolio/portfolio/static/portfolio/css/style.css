@@ -1,31 +1,76 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+.container {
+  max-width: 860px;
+  margin: 40px auto;
+  padding: 0 16px;
 }
 
-body {
-  font-family: system-ui, -apple-system, sans-serif;
-  background: #f8fafc;
-  color: #0f172a;
-  line-height: 1.6;
+.role {
+  font-weight: 600;
+  color: #2563eb;
+  margin-top: 2px;
 }
 
-.hero {
-  max-width: 760px;
-  margin: 60px auto;
-  padding: 32px;
-  background: #ffffff;
-  border-radius: 16px;
+.bio {
+  margin-top: 8px;
+  color: #475569;
+}
+
+.section {
+  margin-top: 32px;
+}
+
+.section h2 {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+}
+
+.skills {
   display: flex;
-  align-items: center;
-  gap: 24px;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.avatar {
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  object-fit: cover;
+.badge {
+  background: #e2e8f0;
+  color: #0f172a;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.stack {
+  font-size: 0.85rem;
+  color: #2563eb;
+  margin: 6px 0 8px;
+}
+
+.footer {
+  margin-top: 40px;
+  padding: 20px 0 36px;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.footer a {
+  color: #2563eb;
+  text-decoration: none;
+  margin: 0 6px;
+}
+
+.footer a:hover {
+  text-decoration: underline;
 }
