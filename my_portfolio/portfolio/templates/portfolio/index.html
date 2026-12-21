@@ -39,6 +39,23 @@
         {% endfor %}
       </div>
     </section>
+    <section class="section">
+      <h2>Contact</h2>
+
+      {% if messages %}
+        <div class="alerts">
+          {% for message in messages %}
+            <p class="alert">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <form method="post" class="contact-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </section>
   </main>
   <footer class="footer">
       <p>
