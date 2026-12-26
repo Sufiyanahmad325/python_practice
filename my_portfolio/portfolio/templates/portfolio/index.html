@@ -51,8 +51,10 @@
       {% endif %}
 
       <form method="post" class="contact-form">
-        {% csrf_token %}
-        {{ form.as_p }}
+        {% comment %} CSRF token for security , what CSRF is doing ? answer: It prevents cross-site request forgery attacks {% endcomment %}
+        {% csrf_token %} 
+        {% comment %} what is form.as_p ? answer: It renders the form fields as paragraphs {% endcomment %}
+        {{ form.as_p }}  
         <button type="submit" class="btn">Send Message</button>
       </form>
     </section>
