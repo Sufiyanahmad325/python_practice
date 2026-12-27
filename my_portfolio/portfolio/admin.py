@@ -8,3 +8,13 @@ from .models import ContactMessage
 class ContactMessageAdmin(admin.ModelAdmin):
     list_display = ('name', 'email', 'created_at')
     search_fields = ('name', 'email', 'message')
+
+
+
+
+# second way to register the model with the admin site
+# class ContactMessageAdmin(admin.ModelAdmin):
+#     list_display = ('name', 'email', 'created_at')
+#     search_fields = ('name', 'email', 'message')
+
+# admin.site.register(ContactMessage, ContactMessageAdmin)

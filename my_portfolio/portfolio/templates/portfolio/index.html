@@ -1,71 +1,110 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ name }} — Portfolio</title>
-  <link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}" />
-</head>
-<body>
-  <main class="container">
-    <header class="hero">
-      <img src="{% static 'portfolio/images/avatar.jpg' %}" alt="{{ name }}" class="avatar" />
-      <div>
-        <h1>{{ name }}</h1>
-        <p class="role">{{ role }}</p>
-        <p class="bio">{{ bio }}</p>
-      </div>
-    </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ name }} — Portfolio</title>
+    <link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <img
+          src="{% static 'portfolio/images/avatar.jpg' %}"
+          alt="{{ name }}"
+          class="avatar"
+        />
+        <div>
+          <h1>{{ name }}</h1>
+          <p class="role">{{ role }}</p>
+          <p class="bio">{{ bio }}</p>
+        </div>
+      </header>
 
-    <section class="section">
-      <h2>Skills</h2>
-      <div class="skills">
-        {% for skill in skills %}
-          <span class="badge">{{ skill }}</span>
-        {% endfor %}
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>Projects</h2>
-      <div class="grid">
-        {% for project in projects %}
-          <article class="card">
-            <h3>{{ project.title }}</h3>
-            <p class="stack">{{ project.stack }}</p>
-            <p>{{ project.summary }}</p>
-          </article>
-        {% endfor %}
-      </div>
-    </section>
-    <section class="section">
-      <h2>Contact</h2>
-
-      {% if messages %}
-        <div class="alerts">
-          {% for message in messages %}
-            <p class="alert">{{ message }}</p>
+      <section class="section">
+        <h2>Skills</h2>
+        <div class="skills">
+          {% for skill in skills %}
+            <span class="badge">{{ skill }}</span>
           {% endfor %}
         </div>
-      {% endif %}
+      </section>
 
-      <form method="post" class="contact-form">
-        {% comment %} CSRF token for security , what CSRF is doing ? answer: It prevents cross-site request forgery attacks {% endcomment %}
-        {% csrf_token %} 
-        {% comment %} what is form.as_p ? answer: It renders the form fields as paragraphs {% endcomment %}
-        {{ form.as_p }}  
-        <button type="submit" class="btn">Send Message</button>
-      </form>
-    </section>
-  </main>
-  <footer class="footer">
+      <section class="section">
+        <h2>Projects</h2>
+        <div class="grid">
+          {% for project in projects %}
+            <article class="card">
+              <h3>{{ project.title }}</h3>
+              <p class="stack">{{ project.stack }}</p>
+              <p>{{ project.summary }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Contact</h2>
+
+        {# Django messages framework notifications (success / error alerts) #}
+        {% if messages %}
+          <div class="alerts">
+            {% for message in messages %}
+              <p class="alert">{{ message }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <form method="post" class="contact-form" novalidate>
+          {% csrf_token %}
+
+          {# Form-level validation errors (clean() failures) #}
+          {% if form.non_field_errors %}
+            <div class="error">{{ form.non_field_errors }}</div>
+          {% endif %}
+
+          <div class="field">
+            {# Name input field #}
+            <label for="{{ form.name.id_for_label }}">Name</label>
+            {{ form.name }}
+            {% for err in form.name.errors %}
+              <small class="error">{{ err }}</small>
+            {% endfor %}
+          </div>
+
+          <div class="field">
+            {# Email input field #}
+            <label for="{{ form.email.id_for_label }}">Email</label>
+            {{ form.email }}
+            {% for err in form.email.errors %}
+              <small class="error">{{ err }}</small>
+            {% endfor %}
+          </div>
+
+          <div class="field">
+            {# Message textarea input field #}
+            <label for="{{ form.message.id_for_label }}">Message</label>
+            {{ form.message }}
+            {% for err in form.message.errors %}
+              <small class="error">{{ err }}</small>
+            {% endfor %}
+          </div>
+
+          <button type="submit" class="btn">Send Message</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
       <p>
-        <a href="https://github.com/Sufiyanahmad325" target="_blank" rel="noopener">GitHub</a> ·
-        <a href="https://www.linkedin.com/in/sufiyan325/" target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href="https://github.com/Sufiyanahmad325" target="_blank" rel="noopener">GitHub</a>
+        ·
+        <a href="https://www.linkedin.com/in/sufiyan325/" target="_blank" rel="noopener">LinkedIn</a>
+        ·
         <a href="mailto:mdsufiyanahmad325@gmail.com">Email</a>
       </p>
       <p>© 2026 {{ name }}</p>
     </footer>
-</body>
+  </body>
 </html>
