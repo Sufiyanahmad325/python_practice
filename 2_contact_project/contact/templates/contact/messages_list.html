@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Saved Messages</title>
+</head>
+<body>
+    <h2>Saved Messages</h2>
+    <a href="{% url 'contact' %}">← Back to Contact Form</a>
+    <hr>
+
+    {% for item in items %}
+        <div style="margin-bottom: 16px;">
+            <strong>{{ item.name }}</strong> ({{ item.email }}) — <em>{{ item.subject }}</em><br>
+            <p>{{ item.message }}</p>
+            <small>{{ item.created_at }}</small>
+        </div>
+    {% empty %}
+        <p>There are no saved messages.</p>
+    {% endfor %}
+</body>
+</html>
