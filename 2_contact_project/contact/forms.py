@@ -24,7 +24,7 @@ class ContactForm(forms.ModelForm):
     
     # custom validation (Message most be 10 latter)
     def clean_message(self):
-        message= self.clean_data.get('message' , '').strip()
+        message= self.cleaned_data.get('message' , '').strip()
 
         if len(message) < 10 :
             raise forms.ValidationError('message most be 10 characters')
