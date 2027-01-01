@@ -10,6 +10,7 @@ class Todo(models.Model):
     isCompleted= models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
+    #when programmer use Todo.objects.all() then it will give result in descending order 
     class Meta:
         ordering=['-created_at']
     
