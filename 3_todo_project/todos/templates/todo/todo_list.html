@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Todo App</title>
+</head>
+<body>
+    <h1>My Todos ({{ pending_count }} pending)</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add Task</button>
+    </form>
+
+    <hr>
+
+    <ul>
+        {% for todo in todos %}
+            <li>
+                {% if todo.is_completed %}
+                    <s>{{ todo.title }}</s>
+                {% else %}
+                    {{ todo.title }}
+                {% endif %}
+                <small>({{ todo.created_at|date:"d M, H:i" }})</small>
+            </li>
+        {% empty %}
+            <li>Now there is no task here</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
