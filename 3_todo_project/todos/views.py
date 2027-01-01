@@ -13,8 +13,8 @@ def todo_list_create_view(request):
         else:
             form = TodoForm()
 
-    todos = Todo.object.all()
-    pending_count = Todo.objects.filter(is_completed=False).count()
+    todos = Todo.objects.all()
+    pending_count = Todo.objects.filter(isCompleted=False).count()
 
 
     context = {

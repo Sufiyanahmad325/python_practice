@@ -5,5 +5,5 @@ from .models import Todo
 
 @admin.register(Todo)
 class TodoAdmin(admin.ModelAdmin):
-    list_display=('title' , 'is_completed' , 'created_at')
-    list_filter = ('is_completed',)
+    list_display=('title' , 'isCompleted' , 'created_at')
+    list_filter = ('isCompleted',)

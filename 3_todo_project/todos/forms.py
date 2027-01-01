@@ -5,4 +5,4 @@ from .models import Todo
 class TodoForm(forms.ModelForm):
     class Meta:
         model = Todo
-        field = ['title' , 'is_completed']
+        fields = ['title' , 'isCompleted']
