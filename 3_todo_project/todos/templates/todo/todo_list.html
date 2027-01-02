@@ -23,7 +23,7 @@
                 {% else %}
                     {{ todo.title }}
                 {% endif %}
-                <small>({{ todo.created_at|date:"d M, H:i" }})</small>
+                <small>({{ todo.created_at|date:"d M Y, H:i" }})</small>
             </li>
         {% empty %}
             <li>Now there is no task here</li>

@@ -10,8 +10,8 @@ def todo_list_create_view(request):
         if form.is_valid():
             form.save()
             return redirect('todo_list')
-        else:
-            form = TodoForm()
+    else:
+        form = TodoForm()
 
     todos = Todo.objects.all()
     pending_count = Todo.objects.filter(isCompleted=False).count()
@@ -23,4 +23,4 @@ def todo_list_create_view(request):
         'pending_count': pending_count,
     }
 
-    return render(request , 'todos/todo_list.html' , context)
+    return render(request , 'todo/todo_list.html' , context)
