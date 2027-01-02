@@ -1,6 +1,7 @@
-from django.shortcuts import render ,redirect
+from django.shortcuts import render ,redirect, get_object_or_404
 from .models import Todo
 from .forms import TodoForm
+from django.views.decorators.http import require_POST
 
 # Create your views here.
 
@@ -24,3 +25,11 @@ def todo_list_create_view(request):
     }
 
     return render(request , 'todo/todo_list.html' , context)
+
+
+@require_POST
+def todo_toggle(request,pk):
+    todo = get_object_or_404(Todo , pk=pk)
+    todo.isCompleted = not todo.isCompleted
+    todo.save()
+    return redirect('todo_list')
