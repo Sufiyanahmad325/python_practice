@@ -33,3 +33,20 @@ def todo_toggle(request,pk):
     todo.isCompleted = not todo.isCompleted
     todo.save()
     return redirect('todo_list')
+
+
+def todo_edit(request,pk):
+    todo = get_object_or_404(Todo, pk=pk)
+    if request.method == 'POST':
+        form = TodoForm(require_POST , instance=todo)
+        if form.is_valid():
+            form.save()
+            return redirect('todo_list')
+    else:
+        form = TodoForm(instance=todo)
+    
+    return render(request , 'todos.todo_edit.html',{
+        'form':form,
+        'todo':todo,
+    })
+
