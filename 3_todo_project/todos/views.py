@@ -50,3 +50,8 @@ def todo_edit(request,pk):
         'todo':todo,
     })
 
+@require_POST
+def todo_delete(request,pk):
+    todo = get_object_or_404(Todo,pk=pk)
+    todo.delete()
+    return redirect("todo_list")
